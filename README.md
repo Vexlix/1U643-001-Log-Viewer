@@ -14,7 +14,7 @@ It's one HTML file. Double-click it, drag a CSV onto the window, done. Nothing t
 
 Pins that actually change during the log (more than 2 V of swing) get checked automatically, so you're not staring at a bunch of flat lines from unused pins.
 
-There's a sample log in the `sample` folder if you want to try it before you have your own.
+There's a sample log in the `Sample` folder if you want to try it before you have your own. `DOOR.CSV` is what you open in the viewer. `DOOR.DAT` is the original recording it was exported from.
 
 ## Controls
 
@@ -48,7 +48,8 @@ Time, then Pin 1 through Pin 37, then A1 and A2. The logger only stamps whole se
 ## Things to know
 
 - **Don't open the CSV in Excel and save over it.** Excel can change the time format or drop the seconds completely. Viewing is fine. Better yet, keep the original `.dat` recordings. You can always export a new CSV from those. Use File > Save As in the logger software, because anything left in `temp.dat` gets overwritten the next time you record.
-- **A1 and A2:** I don't know for sure what these are. The old software has an AC voltage window that reads in A/D counts, so they might be AC inputs in counts instead of volts. They were idle in the one log I have so far.
+- **A1 and A2:** Not documented anywhere I've found. In the `.dat` they're stored the same way as Pins 1-37 and convert to volts the same way, so they look like two more DC channels. They were idle in the one log I have so far.
+- **AC readings:** The `.dat` has 8 more values per sample that the CSV export leaves out. They sit right around mid-scale on the A/D, which is what an idle AC input would look like, and the old software has an AC window with 8 readouts. My guess is that's what they are, but I haven't confirmed it.
 - The box's A/D is 10-bit with ±(1% + 3 digits) accuracy, so a few tenths of a volt of jitter on a line is normal.
 - If the logger gets paused and restarted in the same file, the gap shows as a break in the trace instead of a straight line across it.
 
